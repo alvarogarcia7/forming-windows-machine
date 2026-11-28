@@ -39,7 +39,7 @@ If the run asks for a reboot (usually the first WSL install), reboot and run
 Each script checks the current state before acting:
 
 - Chocolatey, packages and Claude Code are installed when missing and upgraded to the latest version when present.
-- WSL is installed only if missing. `wsl --update` runs every time.
+- WSL is installed only if missing. `wsl --update` runs every time. `openssh-client` (ssh, ssh-keygen) is installed in WSL only if missing; no SSH keys are generated.
 - Doom is cloned only if missing. Later runs pull the latest and sync packages.
 - PATH entries and the `HOME` variable are added only when absent.
 

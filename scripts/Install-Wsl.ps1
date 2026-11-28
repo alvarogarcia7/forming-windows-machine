@@ -35,4 +35,22 @@ if (-not $distros) {
     Write-Info "distributions: $($distros -join ', ')"
 }
 
+# openssh-client provides ssh and ssh-keygen. Run as root so no password prompt
+# appears. Keys are not generated here, so no key material is created by the script.
+if ($distros) {
+    $hasSsh = $true
+    & wsl.exe --exec sh -c 'command -v ssh >/dev/null && command -v ssh-keygen >/dev/null' *> $null
+    if ($LASTEXITCODE -ne 0) { $hasSsh = $false }
+
+    if ($hasSsh) {
+        Write-Info 'ssh and ssh-keygen already present in WSL'
+    } else {
+        Write-Info 'installing openssh-client in WSL'
+        Invoke-Native wsl.exe @('-u', 'root', '--exec', 'sh', '-c',
+            'apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y openssh-client')
+    }
+} else {
+    Write-Info 'no distribution yet, openssh-client will be installed after the reboot and re-run'
+}
+
 Write-Done 'WSL current'

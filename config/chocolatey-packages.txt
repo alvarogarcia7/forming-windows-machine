@@ -1,0 +1,10 @@
+# Chocolatey packages installed by scripts/Install-ChocoPackages.ps1.
+# One package ID per line. Lines starting with # are ignored.
+# No versions are pinned: missing packages are installed and existing ones
+# are upgraded to the latest version on every run.
+git
+vscode
+neovim
+emacs
+ripgrep
+fd

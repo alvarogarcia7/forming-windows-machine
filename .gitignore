@@ -1,0 +1,12 @@
+# Logs and local runtime output
+*.log
+transcript-*.txt
+
+# Never commit secrets
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*credentials*
+*secret*

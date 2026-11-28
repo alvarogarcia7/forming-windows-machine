@@ -12,12 +12,20 @@ PowerShell scripts that set up a Windows development machine:
 
 ## Usage
 
-Open PowerShell as Administrator, then:
+Open PowerShell or Command Prompt as Administrator, then:
 
 ```powershell
 Set-Location path\to\form-windows-machine
-.\bootstrap.ps1
+.\bootstrap.cmd
 ```
+
+`bootstrap.cmd` runs `bootstrap.ps1` with `-ExecutionPolicy Bypass`, for this run only. Windows blocks `.ps1` files by default with *"running scripts is disabled on this system"*, so run the script directly with the same flag if you prefer:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\bootstrap.ps1
+```
+
+The bypass applies to this process only. It does not change the machine's policy.
 
 Skip steps with `-SkipChocolatey`, `-SkipPackages`, `-SkipWsl`, `-SkipClaudeCode`
 or `-SkipDoom`.

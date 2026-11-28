@@ -4,20 +4,22 @@ Write-Step 'WSL (latest kernel and default Ubuntu distribution)'
 
 if (-not (Test-Command wsl)) { throw 'wsl.exe not found. Requires Windows 10 2004+ or Windows 11.' }
 
-# wsl --status exits non-zero when the WSL optional components are missing.
-$wslReady = $true
-& wsl.exe --status *> $null
-if ($LASTEXITCODE -ne 0) { $wslReady = $false }
+# `wsl --version` fails when the WSL component is not installed. `wsl --status`
+# can exit 0 in that state on newer WSL builds, so it is not used for this check.
+& wsl.exe --version *> $null
+$wslInstalled = ($LASTEXITCODE -eq 0)
 
-if (-not $wslReady) {
-    Write-Info 'WSL not set up, installing (Ubuntu, default distribution)'
-    # --no-launch avoids opening a distro shell; the user creates the Linux
-    # account themselves on first launch. A reboot may be required.
+if (-not $wslInstalled) {
+    Write-Info 'WSL is not installed, running wsl.exe --install'
+    # --no-launch avoids opening the distro shell; the user creates the Linux
+    # account on first launch. WSL usually needs a reboot after this.
     Invoke-Native wsl.exe @('--install', '--no-launch') -OkExitCodes @(0, 3010)
-    Write-Info 'If WSL asked for a reboot, reboot and run bootstrap.ps1 again.'
-} else {
-    Write-Info 'WSL already installed'
+    Write-Host ''
+    Write-Host 'WSL was installed. Reboot now, then run bootstrap.cmd again to finish.' -ForegroundColor Yellow
+    return
 }
+
+Write-Info 'WSL already installed'
 
 # Upgrade the WSL platform itself (kernel, GUI support) to the latest release.
 Invoke-Native wsl.exe @('--update') -OkExitCodes @(0, 1)
